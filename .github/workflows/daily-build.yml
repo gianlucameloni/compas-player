@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        board: [r1, r3proii, r3ii_2025]
+        board: [r1]
     steps:
       - uses: actions/checkout@v4
       - name: Install build tools
@@ -38,7 +38,7 @@ jobs:
           board='${{ matrix.board }}'
           suffix="_$board"
           if [ "$board" = r1 ]; then suffix=; fi
-          make -j2 target BOARD="$board"
+          make -j2 target BOARD="$board" RELEASE_LABEL=v1.6.6
           make bootloader BOARD="$board"
           player="compas_player_target$suffix"
           loader="compas_loader$suffix"
